@@ -1,0 +1,47 @@
+title: |md
+  # Pholani — System Overview
+| {near: top-center; style.font-size: 26}
+
+direction: right
+
+student: "🎓 Student\n(browser)" {
+  shape: person
+}
+
+browser: "Browser SPA\n(CodeMirror + JS)" {
+  shape: rectangle
+  style.fill: "#e3f2fd"
+  index: "index.html / script.js"
+}
+
+server: "Pholani Server\n(Node + Express 5)" {
+  shape: rectangle
+  style.fill: "#e8f5e9"
+  middleware: "Middleware\n• helmet + CSP\n• CORS allowlist\n• body limit 100 kB\n• in-memory rate limit"
+  routes: "Routes\n/api/compile\n/api/save  /api/load  /api/files\n/api/check-fpc  /api/health"
+  services: "Services\n• compiler.js\n• fileStore.js\n• cache.js (LRU)"
+}
+
+cache: "LRU caches\ncompileCache (200, 30 min)\nfpcCheck (1, 5 min)\nrateBuckets (10k, 1 min)" {
+  shape: cylinder
+  style.fill: "#fff3e0"
+}
+
+fpc: "Free Pascal Compiler\n(execFile, sandboxed temp dir)" {
+  shape: hexagon
+  style.fill: "#fce4ec"
+}
+
+fs: "temp/\n• uploads/  (saved sources)\n• compile/<uuid>/  (one dir per run)" {
+  shape: cylinder
+  style.fill: "#ede7f6"
+}
+
+student -> browser: "writes Pascal"
+browser -> server: "POST /api/compile\n{code, filename, stdin}" {style.stroke: "#1565c0"}
+server.middleware -> server.routes
+server.routes -> server.services
+server.services -> cache: "hit? return cached"
+server.services -> fpc: "miss → compile + run"
+fpc -> fs: "reads .pas, writes exe"
+server -> browser: "{success, output, error, cached}"

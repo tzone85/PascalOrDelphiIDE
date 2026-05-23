@@ -221,11 +221,18 @@ temp/*.exe
 temp/*
 !temp/.gitkeep
 
-# Test directory compiled files (keep source files, ignore compiled artifacts)
-tests/*.o
-tests/simple-test
-tests/test-simple  
-tests/test
-!tests/*.pas
-!tests/*.md
-!tests/README.md
+# Dependencies
+node_modules/
+
+# Test artifacts
+tests/e2e/report/
+test-results/
+coverage/
+
+# Editor
+.idea/
+.vscode/
+
+# Local env
+.env
+.env.local

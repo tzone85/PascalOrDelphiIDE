@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.github
+tests
+docs
+temp
+test-results
+.eslintrc*
+.prettierrc*
+*.gif
+*.webm
+*.svg
+playwright.config.js
+vitest.config.js

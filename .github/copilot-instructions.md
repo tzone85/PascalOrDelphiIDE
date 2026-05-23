@@ -34,3 +34,4 @@ Welcome to Pholani! This is a warm, approachable web-based Pascal IDE crafted wi
 - **Celebrate Small Wins**: Loading a file successfully? That's worth a cheerful message!
 - **Make Errors Feel Safe**: Turn mistakes into learning opportunities, not failures
 - **Keep It Human**: Use friendly language, avoid jargon, explain the "why"
+- **Stay Safe**: All user input is treated as untrusted — see `docs/security.md`.

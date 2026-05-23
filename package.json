@@ -1,19 +1,44 @@
 {
   "name": "pholani",
-  "version": "1.0.0",
-  "description": "A web-based Pascal/Delphi IDE for macOS - Educational tool for high school students",
-  "main": "server.js",
+  "version": "2.0.0",
+  "description": "A safe, classroom-ready web Pascal IDE for high school students (macOS / Linux / Docker).",
+  "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:api": "vitest run tests/api",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
   },
-  "keywords": ["pascal", "delphi", "ide", "education", "compiler", "macos"],
-  "author": "Pascal IDE Developer",
+  "keywords": [
+    "pascal",
+    "delphi",
+    "ide",
+    "education",
+    "compiler",
+    "fpc"
+  ],
+  "author": "Pholani Contributors",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^5.1.0",
-    "multer": "^2.0.2"
+    "helmet": "^8.2.0",
+    "lru-cache": "^11.5.0",
+    "multer": "^2.0.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.60.0",
+    "@vitest/coverage-v8": "^4.1.7",
+    "eslint": "^9.39.4",
+    "globals": "^17.6.0",
+    "supertest": "^7.2.2",
+    "vitest": "^4.1.7"
   }
 }

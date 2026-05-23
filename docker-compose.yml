@@ -1,0 +1,19 @@
+services:
+  pholani:
+    build: .
+    image: pholani:latest
+    container_name: pholani
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      PHOLANI_CORS_ORIGINS: "http://localhost:3000"
+    tmpfs:
+      - /app/temp:size=64m
+    read_only: true
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: "256M"

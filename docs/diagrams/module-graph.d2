@@ -1,0 +1,54 @@
+title: |md
+  # Module Dependency Graph
+| {near: top-center; style.font-size: 22}
+
+direction: down
+
+server: "src/server.js" {style.fill: "#bbdefb"}
+app: "src/app.js" {style.fill: "#bbdefb"}
+
+middleware: "middleware/" {
+  security: "security.js"
+  rate: "rateLimit.js"
+  error: "errorHandler.js"
+}
+
+routes: "routes/" {
+  compile: "compile.js"
+  files: "files.js"
+  health: "health.js"
+}
+
+services: "services/" {
+  compiler: "compiler.js"
+  fileStore: "fileStore.js"
+  cache: "cache.js"
+}
+
+lib: "lib/" {
+  safeFilename: "safeFilename.js"
+  safePath: "safePath.js"
+  sha: "sha.js"
+}
+
+config: "config/index.js (Zod env)" {style.fill: "#c8e6c9"}
+
+server -> app
+app -> middleware.security
+app -> middleware.rate
+app -> middleware.error
+app -> routes.compile
+app -> routes.files
+app -> routes.health
+routes.compile -> services.compiler
+routes.compile -> middleware.rate
+routes.files -> services.fileStore
+services.compiler -> services.cache
+services.compiler -> lib.safeFilename
+services.compiler -> lib.safePath
+services.compiler -> lib.sha
+services.fileStore -> lib.safeFilename
+services.fileStore -> lib.safePath
+middleware.rate -> services.cache
+middleware.security -> config
+services.compiler -> config

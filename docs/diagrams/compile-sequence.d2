@@ -1,0 +1,42 @@
+title: |md
+  # Compile Request Sequence
+| {near: top-center; style.font-size: 22}
+
+shape: sequence_diagram
+
+browser: "Browser"
+api: "POST /api/compile"
+zod: "Zod schema"
+rate: "compileRateLimit"
+cache: "compileCache (LRU)"
+compiler: "compiler.compileAndRun"
+fs: "temp/<uuid>"
+fpc: "fpc (execFile)"
+exe: "compiled exe (spawn + stdin)"
+
+browser -> api: "{code, filename, stdin}"
+api -> zod: "parse body"
+zod -> api: "ok / 400"
+api -> rate: "take token"
+rate -> api: "429 if over budget"
+api -> compiler: "compileAndRun(args)"
+
+compiler -> cache: "get(sha256(code+stdin))"
+cache -> compiler: "hit → return payload" {
+  style.stroke-dash: 3
+}
+compiler -> browser: "{...payload, cached: true}" {
+  style.stroke-dash: 3
+}
+
+compiler -> fs: "mkdir temp/<uuid>/" {
+  style.stroke: "#2e7d32"
+}
+fs -> compiler: "workDir path"
+compiler -> fpc: "execFile fpc -o<exe> <pas>"
+fpc -> compiler: "stdout + stderr"
+compiler -> exe: "spawn exe (cwd workDir, stdin piped)"
+exe -> compiler: "stdout/stderr, exit code"
+compiler -> cache: "set(key, payload)"
+compiler -> fs: "rm -rf workDir"
+compiler -> browser: "{success, output, error, cached: false}"
