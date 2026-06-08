@@ -10,7 +10,7 @@
 - `docs/diagrams/` — D2 source + rendered SVG.
 - `docs/demos/` — VHS tape source + rendered gifs.
 - `docs/learning-examples/` — Pascal walkthroughs for students.
-- `docs/superpowers/specs/` — design specs (this overhaul's spec lives here).
+- `docs/pholani-overhaul-design.md` — full v2 design spec.
 - `temp/` — runtime scratch; subfolders `uploads/` and `compile/<uuid>/` are managed by the services. **Do not commit anything under `temp/`.**
 
 ## Run

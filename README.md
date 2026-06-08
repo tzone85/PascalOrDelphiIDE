@@ -208,7 +208,7 @@ The bundled `tests/fixtures/fake-fpc.sh` lets the entire pipeline run on machine
 │   ├── diagrams/              # *.d2 source + *.svg rendered
 │   ├── demos/                 # *.tape + *.gif
 │   ├── learning-examples/     # Pascal walkthroughs for students
-│   └── superpowers/specs/     # design docs
+│   └── pholani-overhaul-design.md  # full v2 design spec
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .github/workflows/ci.yml
@@ -223,7 +223,7 @@ The bundled `tests/fixtures/fake-fpc.sh` lets the entire pipeline run on machine
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — dev setup, conventions, PR checklist.
 - **[CLAUDE.md](CLAUDE.md)** — house rules for AI / pair-programming sessions on this repo.
-- **[docs/superpowers/specs/2026-05-23-pholani-overhaul-design.md](docs/superpowers/specs/2026-05-23-pholani-overhaul-design.md)** — full design spec for the v2 overhaul.
+- **[docs/pholani-overhaul-design.md](docs/pholani-overhaul-design.md)** — full design spec for the v2 overhaul.
 - **[docs/learning-examples/](docs/learning-examples/)** — Pascal walkthroughs for Grade 12 students.
 
 ---
